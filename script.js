@@ -328,6 +328,7 @@
     if (!AudioContextClass) return null;
     if (!audioCtx) {
       audioCtx = new AudioContextClass();
+      audioCtx.onstatechange = updateMusicUI;
     }
     if (audioCtx.state === 'suspended') {
       audioCtx.resume().catch(() => {});
@@ -466,19 +467,23 @@
     }
   });
 
-  // Autoplay immediately on load; if mobile blocks audio, resume on very first touch
+  // Autoplay immediately on load; if mobile/browser blocks audio, unlock on first interaction anywhere
   startGentleMusic();
-  const unlockAudioOnFirstTouch = () => {
+  const unlockAudioOnFirstTouch = async () => {
     if (!hasUserStoppedMusic) {
-      startGentleMusic();
+      await startGentleMusic();
     }
     if (audioCtx && audioCtx.state === 'running') {
       document.removeEventListener('pointerdown', unlockAudioOnFirstTouch);
       document.removeEventListener('touchstart', unlockAudioOnFirstTouch);
+      document.removeEventListener('click', unlockAudioOnFirstTouch);
+      document.removeEventListener('keydown', unlockAudioOnFirstTouch);
     }
   };
   document.addEventListener('pointerdown', unlockAudioOnFirstTouch, { passive: true });
   document.addEventListener('touchstart', unlockAudioOnFirstTouch, { passive: true });
+  document.addEventListener('click', unlockAudioOnFirstTouch, { passive: true });
+  document.addEventListener('keydown', unlockAudioOnFirstTouch, { passive: true });
 
   applyUrlParams();
 })();
