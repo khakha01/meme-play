@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Thiệp gửi Ngọc Sương ✨</title>
+  <meta name="description" content="Tối thứ 7 này mình đi đâu chơi nhỉ Ngọc Sương ơi? Mở thiệp chọn kèo nha!" />
+  <meta property="og:title" content="Thiệp gửi Ngọc Sương ✨" />
+  <meta property="og:description" content="Có một chiếc thiệp nhỏ hẹn Ngọc Sương tối thứ 7 này đi chơi nè 💌" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Decorative floating background elements -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="float-item f1">☁️</span>
+    <span class="float-item f2">✨</span>
+    <span class="float-item f3">🌸</span>
+    <span class="float-item f4">🍀</span>
+    <span class="float-item f5">⭐</span>
+    <span class="float-item f6">🫧</span>
+  </div>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Music toggle button -->
+  <button id="music-toggle-btn" class="music-trigger" type="button" title="Bật / tắt nhạc nền" aria-label="Bật hoặc tắt nhạc nền">
+    <span id="music-icon">🔇</span> <span id="music-label">Nhạc nền</span>
+  </button>
+
+  <main class="app-container">
+    <!-- STAGE 1: ENVELOPE COVER -->
+    <section id="stage-envelope" class="stage active" aria-label="Bìa thiệp">
+      <div class="envelope-wrapper">
+        <p class="envelope-hint">Ngọc Sương có chiếc thiệp nhỏ nè 💌</p>
+
+        <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Mở thiệp mời tối thứ 7">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter-preview">
+            <span class="preview-tag">Tối thứ 7 này...</span>
+            <p>Đi chơi hong? ✨</p>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal" aria-hidden="true">
+            <span>❤</span>
+          </div>
+        </div>
+
+        <button id="open-card-btn" class="btn btn-primary btn-bounce" type="button">
+          Chạm để mở thiệp ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- STAGE 1.5: QUICK QUESTION -->
+    <section id="stage-question" class="stage" aria-label="Câu hỏi nhỏ" hidden>
+      <div class="postcard question-card">
+        <div class="washi-tape tape-left" aria-hidden="true"></div>
+        <div class="washi-tape tape-right" aria-hidden="true"></div>
+
+        <span class="question-badge">💭 Hỏi nhỏ xíu nè</span>
+        <h2 class="question-title">Chồng cậu có cho cậu đi chơi không?</h2>
+
+        <div class="yn-options" id="yn-options">
+          <button type="button" class="yn-card" data-answer="Yes">
+            <span class="yn-checkbox" aria-hidden="true">✓</span>
+            <div class="yn-text">
+              <span class="yn-label">Yes</span>
+              <span class="yn-sub">Có chớ, duyệt liền nè! ✨</span>
+            </div>
+          </button>
+
+          <button type="button" class="yn-card" data-answer="No">
+            <span class="yn-checkbox" aria-hidden="true">✓</span>
+            <div class="yn-text">
+              <span class="yn-label">No</span>
+              <span class="yn-sub">Chưa chắc nữa... 🥺</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: INVITATION CARD -->
+    <section id="stage-card" class="stage" aria-label="Nội dung thiệp" hidden>
+      <article class="postcard">
+        <div class="washi-tape tape-left" aria-hidden="true"></div>
+        <div class="washi-tape tape-right" aria-hidden="true"></div>
+
+        <header class="card-header">
+          <div class="stamp-badge" aria-hidden="true">
+            <span>WEEKEND</span>
+            <strong>PLAY</strong>
+          </div>
+          <p class="greeting-line">
+            Hế lô <span id="receiver-name" class="highlight-name">Ngọc Sương</span> 🌸
+          </p>
+          <h1 class="card-title">Tối thứ 7 này mình đi đâu chơi nhỉ?</h1>
+          <p class="card-subtitle">
+            <span id="sender-name" class="highlight-sender">Tui</span> xin phép đặt lịch hẹn với Ngọc Sương vào canh tối thứ 7 này nha!
+          </p>
+          <div class="schedule-pill">
+            <span>📅 Thứ 7 tuần này</span>
+            <span class="dot-sep">•</span>
+            <span>🌙 Canh tối</span>
+          </div>
+        </header>
+
+        <!-- Step 1: Choose activities -->
+        <div class="form-section">
+          <div class="section-label">
+            <span class="step-pill">1</span>
+            <h2>Chọn kèo bạn thích (chọn nhiều cũng được nha)</h2>
+          </div>
+
+          <div class="options-grid" id="activity-grid">
+            <button type="button" class="option-card" data-value="Cà phê chill & tám chuyện ☕">
+              <span class="option-emoji">☕</span>
+              <div class="option-text">
+                <span class="option-title">Cà phê chill</span>
+                <span class="option-desc">Ngồi quán xinh, tám chuyện trên trời dưới biển</span>
+              </div>
+            </button>
+
+            <button type="button" class="option-card" data-value="Food tour ăn sập phố 🍜">
+              <span class="option-emoji">🍜</span>
+              <div class="option-text">
+                <span class="option-title">Đi ăn ngon</span>
+                <span class="option-desc">Lẩu, nướng, ăn vặt hay trà sữa đều duyệt!</span>
+              </div>
+            </button>
+
+            <button type="button" class="option-card" data-value="Xem phim & bắp rang bơ 🎬">
+              <span class="option-emoji">🎬</span>
+              <div class="option-text">
+                <span class="option-title">Xem phim rạp</span>
+                <span class="option-desc">Làm bịch bắp phô mai rồi coi phim mới</span>
+              </div>
+            </button>
+
+            <button type="button" class="option-card" data-value="Đi dạo hóng gió tối 🌙">
+              <span class="option-emoji">🌙</span>
+              <div class="option-text">
+                <span class="option-title">Đi dạo hóng gió</span>
+                <span class="option-desc">Lượn phố buổi tối, nghe nhạc, chụp ảnh xinh</span>
+              </div>
+            </button>
+
+            <button type="button" class="option-card" data-value="Lượn mall / Tô tượng 🎨">
+              <span class="option-emoji">🎨</span>
+              <div class="option-text">
+                <span class="option-title">Tô tượng & dạo mall</span>
+                <span class="option-desc">Thử tài họa sĩ hoặc gắp thú bông</span>
+              </div>
+            </button>
+
+            <button type="button" class="option-card" data-value="Đi đâu cũng được, miễn vui ✨">
+              <span class="option-emoji">🎲</span>
+              <div class="option-text">
+                <span class="option-title">Sao cũng được</span>
+                <span class="option-desc">Tới đâu hay tới đó, tùy hứng tụi mình!</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Extra note -->
+        <div class="form-section">
+          <div class="section-label">
+            <span class="step-pill">2</span>
+            <h2>Có quán nào trong tầm ngắm hay mấy giờ đón nè?</h2>
+          </div>
+          <textarea
+            id="custom-note"
+            class="note-input"
+            rows="2"
+            placeholder="Ví dụ: Đi quán gần quận 1 nha, hoặc 4h chiều đón tui..."
+          ></textarea>
+        </div>
+
+        <p id="shy-message" class="shy-message" hidden></p>
+
+        <!-- Actions -->
+        <div class="card-actions">
+          <button id="maybe-btn" class="btn btn-soft" type="button">
+            Để xem đã... 🥺
+          </button>
+          <button id="confirm-btn" class="btn btn-primary" type="button">
+            Chốt kèo này! 🎉
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- STAGE 3: TICKET SUMMARY -->
+    <section id="stage-ticket" class="stage" aria-label="Vé hẹn cuối tuần" hidden>
+      <div class="ticket-card">
+        <div class="ticket-top">
+          <span class="ticket-badge">🎟️ VÉ HẸN CUỐI TUẦN</span>
+          <h2>Yay! Lên lịch thôi nào!</h2>
+          <p class="ticket-sub">Kết quả đã được gửi tới <span id="ticket-sender">tui</span> rồi nha 💌</p>
+          <p id="email-status" class="email-status" hidden></p>
+        </div>
+
+        <div class="ticket-divider" aria-hidden="true">
+          <span class="notch notch-left"></span>
+          <span class="dashed-line"></span>
+          <span class="notch notch-right"></span>
+        </div>
+
+        <div class="ticket-body">
+          <div class="ticket-row">
+            <span class="ticket-label">Thời gian</span>
+            <span id="summary-time" class="ticket-value">Thứ 7 • Canh tối</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-label">Hoạt động</span>
+            <ul id="summary-activities" class="ticket-list"></ul>
+          </div>
+          <div class="ticket-row" id="summary-note-row" hidden>
+            <span class="ticket-label">Lời nhắn</span>
+            <span id="summary-note" class="ticket-value note-quote"></span>
+          </div>
+        </div>
+
+        <div class="ticket-actions">
+          <button id="copy-reply-btn" class="btn btn-primary" type="button">
+            📋 Sao chép tin nhắn gửi lại
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
